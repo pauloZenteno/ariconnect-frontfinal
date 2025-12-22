@@ -1,12 +1,12 @@
 import React, { useState } from 'react';
 import { 
   StyleSheet, View, Text, TextInput, TouchableOpacity, 
-  SafeAreaView, Dimensions, Alert 
+  Dimensions, Alert 
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { LinearGradient } from 'expo-linear-gradient';
 import Checkbox from 'expo-checkbox';
 
-// SVGs
 import LogoSvg from '../assets/images/logo_ariconnect.svg';
 import BgSvg from '../assets/images/bg_loginariconnect.svg';
 
@@ -19,12 +19,11 @@ export default function LoginScreen({ navigation }) {
   const [loading, setLoading] = useState(false);
 
   const handleLogin = () => {
-    // Simulación simple para entrar
-    if (email && password) {
-       navigation.replace('Home');
-    } else {
-       Alert.alert("Atención", "Ingresa usuario y contraseña");
+    if (!email || !password) {
+       Alert.alert("Atención", "Por favor ingresa usuario y contraseña");
+       return;
     }
+    navigation.replace('Home');
   };
 
   return (
@@ -35,7 +34,6 @@ export default function LoginScreen({ navigation }) {
 
       <SafeAreaView style={styles.safeArea}>
         <View style={styles.contentContainer}>
-          
           <View style={styles.headerContainer}>
             <LogoSvg width={120} height={120} />
             <Text style={styles.appTitle}>Ari Connect</Text>
@@ -50,7 +48,7 @@ export default function LoginScreen({ navigation }) {
               onChangeText={setEmail}
               keyboardType="email-address"
               autoCapitalize="none"
-              autoCorrect={false} // IMPORTANTE: Booleano explícito
+              autoCorrect={false}
             />
             <TextInput
               style={styles.input}
@@ -58,7 +56,7 @@ export default function LoginScreen({ navigation }) {
               placeholderTextColor="#A0A0A0"
               value={password}
               onChangeText={setPassword}
-              secureTextEntry={true} // IMPORTANTE: Booleano explícito
+              secureTextEntry={true} 
             />
 
             <View style={styles.optionsRow}>
@@ -67,7 +65,7 @@ export default function LoginScreen({ navigation }) {
                   style={styles.checkbox}
                   value={isChecked}
                   onValueChange={setChecked}
-                  color={isChecked ? '#4FD1C5' : undefined}
+                  color={isChecked ? '#2873D4' : undefined} // Azul Checkbox
                 />
                 <Text style={styles.optionText}>Recordarme</Text>
               </View>
@@ -78,16 +76,19 @@ export default function LoginScreen({ navigation }) {
 
             <TouchableOpacity 
               style={styles.buttonContainer} 
-              activeOpacity={0.8} // Número, no string
+              activeOpacity={0.8}
               onPress={handleLogin}
             >
               <LinearGradient
-                colors={['#4FD1C5', '#38B2AC', '#319795']}
+                // ✅ NUEVO COLOR: Azul corporativo
+                colors={['#2873D4', '#225FA8']} 
                 start={{ x: 0, y: 0 }}
                 end={{ x: 1, y: 0 }}
                 style={styles.gradientButton}
               >
-                <Text style={styles.buttonText}>INICIAR SESIÓN</Text>
+                <Text style={styles.buttonText}>
+                  {loading ? "CARGANDO..." : "INICIAR SESIÓN"}
+                </Text>
               </LinearGradient>
             </TouchableOpacity>
           </View>
@@ -106,7 +107,7 @@ export default function LoginScreen({ navigation }) {
 }
 
 const styles = StyleSheet.create({
-  mainContainer: { flex: 1, backgroundColor: '#319795' },
+  mainContainer: { flex: 1 }, // Fondo de respaldo azul
   svgBackgroundContainer: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, zIndex: -1 },
   safeArea: { flex: 1 },
   contentContainer: { flex: 1, paddingHorizontal: 30, justifyContent: 'center' },
@@ -116,12 +117,12 @@ const styles = StyleSheet.create({
   input: { backgroundColor: 'white', borderRadius: 25, paddingVertical: 15, paddingHorizontal: 25, fontSize: 16, marginBottom: 20, color: '#333' },
   optionsRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 30 },
   checkboxContainer: { flexDirection: 'row', alignItems: 'center' },
-  checkbox: { marginRight: 10, borderRadius: 5, borderColor: 'white' },
+  checkbox: { marginRight: 10, borderRadius: 5, borderColor: 'white', borderWidth: 1 },
   optionText: { color: 'white', fontSize: 14 },
   buttonContainer: { shadowColor: '#000', shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.2, shadowRadius: 5, elevation: 5 },
   gradientButton: { borderRadius: 25, paddingVertical: 18, alignItems: 'center' },
   buttonText: { color: 'white', fontWeight: 'bold', fontSize: 18, letterSpacing: 1 },
   footerContainer: { flexDirection: 'row', justifyContent: 'center', position: 'absolute', bottom: 30, left: 0, right: 0 },
   footerText: { color: 'white', fontSize: 16 },
-  linkText: { color: '#4FD1C5', fontWeight: 'bold' },
+  linkText: { color: 'white', fontWeight: 'bold', textDecorationLine: 'underline' }, // Link blanco para mejor contraste sobre azul
 });
